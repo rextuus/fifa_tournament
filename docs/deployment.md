@@ -27,7 +27,7 @@ Dateien dazu:
 | `app` | `eat-app:prod` | PHP-FPM (Symfony 8.1, PHP 8.5) | FPM-Ping |
 | `worker` | `eat-app:prod` | `messenger:consume async` (Spotify-Warteschlange wiederherstellen, CheckQueue); Neustart nach 1 h / 128 MB | `dbal:run-sql SELECT 1` |
 | `web` | `eat-web:prod` | Caddy, einziger Host-Port `10.0.0.2:8199`; `/img/*` → imgproxy | `/healthz` (Caddy → PHP → DB) |
-| `imgproxy` | `ghcr.io/imgproxy/imgproxy:v4.0.25` | Bildgrößen (60/126/250/500 px, quadratisch) aus den Originalen, nur lesend, nur über `web` erreichbar | `imgproxy health` |
+| `imgproxy` | `ghcr.io/imgproxy/imgproxy:v4.0.27` | Bildgrößen (60/126/250/500 px, quadratisch) aus den Originalen, nur lesend, nur über `web` erreichbar | `imgproxy health` |
 | `backup` | `mysql:8.4.13` | Nur auf Abruf (Profil `backup`): DB-Dump | – |
 
 Keine Dev-Dienste (kein Mailpit, kein Adminer, kein offener DB-Port). Mails gibt es nicht (`MAILER_DSN=null://null`).
