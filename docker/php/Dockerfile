@@ -5,7 +5,7 @@
 #   vendor  Composer-Abhängigkeiten ohne dev
 #   prod    App-Image für app, worker, migrate; baut die Assets (AssetMapper + sass-bundle, kein Node)
 #   web     Caddy mit public/ aus prod (index.php, kompilierte Assets unter /assets)
-FROM php:8.5.13-fpm-alpine AS base
+FROM php:8.5.14-fpm-alpine AS base
 
 RUN apk add --no-cache icu-libs icu-data-full libzip libpng libjpeg-turbo libwebp freetype fcgi \
  && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev libzip-dev libpng-dev libjpeg-turbo-dev \
